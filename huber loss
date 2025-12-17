@@ -1,0 +1,28 @@
+def huber_loss(y, y_hat, delta):
+    error = y - y_hat
+
+    if abs(error) <= delta:
+        return 0.5 * (error ** 2)
+    else:
+        return delta * (abs(error) - 0.5 * delta)
+
+
+# -------- simple feed forward network --------
+x = 1.0
+w = 5.7
+b = 0.0
+
+# actual output
+y = 5.0
+
+# huber loss threshold
+delta = 0.5
+
+# forward pass
+y_hat = w * x + b
+
+# loss calculation
+loss = huber_loss(y, y_hat, delta)
+
+print("Predicted Output:", y_hat)
+print("Huber Loss:", loss)
